@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSwap - Trade skills with students</title>
+<meta name="claude:search" content="SkillSwap is a skill-exchange marketplace for students. Create a profile with skills you teach and want to learn, browse students, get Perfect match suggestions, send swap requests and track them on a dashboard. Clean blue and gold card layout, similar to a peer tutoring or skill barter app.">
+
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mute:#5b6784;--line:#d9e0ec;--brand:#3b4cca;--brand-d:#2c3aa3;--gold:#f2b134;--gold-bg:#fff4d9;--ok:#1f8a5b;--bad:#c4384b;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1524;--card:#18203a;--ink:#e8ecf7;--mute:#9aa6c4;--line:#2b3556;--brand:#7c8bff;--brand-d:#a2adff;--gold-bg:#3a3017;--ok:#4fd29b;--bad:#ff7a8c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1040px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.5px}.logo i{font-style:normal;color:var(--brand)}
+nav{display:flex;gap:6px;margin-left:auto}
+nav button{background:none;border:0;padding:8px 14px;border-radius:999px;font:inherit;font-weight:600;color:var(--mute);cursor:pointer}
+nav button.on{background:var(--brand);color:#fff}
+nav .n{background:var(--gold);color:#14213d;border-radius:999px;font-size:12px;padding:0 7px;margin-left:4px}
+main{max-width:1040px;margin:auto;padding:20px 16px 60px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.5px}h2{font-size:18px;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand);outline-offset:1px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px}
+.tags input{border:0;background:none;flex:1;min-width:140px;padding:4px}
+.tag{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:14px}
+.tag button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px;padding:0 0 0 2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--brand-d)}.btn.ghost{background:none;color:var(--brand);border:1px solid var(--brand)}
+.btn.ok{background:var(--ok)}.btn.bad{background:none;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.55;cursor:default}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tools input{flex:1;min-width:200px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;border-radius:999px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.perfect{border:2px solid var(--gold)}
+.top{display:flex;gap:12px;align-items:center}
+.av{width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.top b{display:block}.top span{color:var(--mute);font-size:14px}
+.badge{margin-left:auto;background:var(--gold-bg);color:var(--ink);border:1px solid var(--gold);font-weight:700;font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.bio{margin:0;font-size:14px;color:var(--mute)}
+.m{font-size:14px}.m b{color:var(--ok)}
+.m.you b{color:var(--brand)}
+.mini{display:flex;flex-wrap:wrap;gap:4px}.mini span{font-size:12px;background:var(--bg);border-radius:999px;padding:1px 8px}
+.card .btn{margin-top:auto}
+.state{font-weight:700;font-size:14px;color:var(--mute);margin-top:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.list{display:grid;gap:12px}
+.req{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.req .info{flex:1;min-width:200px}.req .info small{color:var(--mute);display:block}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mute);padding:36px 12px;border:1px dashed var(--line);border-radius:var(--r)}
+.demo{font-size:12px;color:var(--mute);width:100%}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+@media(max-width:640px){.row{grid-template-columns:1fr}nav{margin-left:0;width:100%}nav button{flex:1;padding:8px 6px}h1{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo">Skill<i>Swap</i></div>
+<nav><button data-v="market">Marketplace</button><button data-v="dash">Dashboard<span class="n" id="cnt" hidden></span></button><button data-v="profile">My profile</button></nav></div></header>
+<main id="app"></main>
+<div id="toast"></div>
+<script>
+const CATS=["Programming","Design","Video Editing","Marketing","Other"];
+const KW={Programming:["python","program","code","coding","web dev","javascript","java","html","css","data","react","app dev","c++"],Design:["design","figma","photoshop","illustrator","logo","ui","ux","canva","graphic"],"Video Editing":["video","premiere","editing","reels","after effects","capcut"],Marketing:["marketing","seo","social media","ads","brand","copywriting","content"]};
+const SEED=[
+{id:"s1",name:"Ayesha Khan",dept:"Computer Science",bio:"CS junior who loves automating boring things. Happy to teach Python from scratch.",teach:["Python Programming","Data Analysis"],want:["Graphic Designing","Canva"]},
+{id:"s2",name:"Daniyal Ahmed",dept:"Software Engineering",bio:"Building web apps since first year. Looking for help with visuals for my projects.",teach:["Web Development","Python"],want:["Graphic Design","Logo Design"]},
+{id:"s3",name:"Hira Malik",dept:"Media Studies",bio:"Freelance video editor. I can make your reels and vlogs look professional.",teach:["Video Editing","Premiere Pro"],want:["Public Speaking","Digital Marketing"]},
+{id:"s4",name:"Usman Tariq",dept:"Business Administration",bio:"Run a small online store. I know what makes ads and SEO actually work.",teach:["Digital Marketing","SEO"],want:["Video Editing","Photography"]},
+{id:"s5",name:"Sana Raza",dept:"Fine Arts",bio:"UI/UX designer in the making. Figma is my second home.",teach:["UI/UX Design","Figma"],want:["Python Programming","Web Development"]},
+{id:"s6",name:"Bilal Hussain",dept:"Mass Communication",bio:"Photographer and part-time social media manager.",teach:["Photography","Social Media Marketing"],want:["Video Editing","SEO"]},
+{id:"s7",name:"Zainab Fatima",dept:"English Literature",bio:"Writing tutor. I can sharpen your essays, CV and cover letters.",teach:["Content Writing","Public Speaking"],want:["Graphic Designing","Photography"]},
+{id:"s8",name:"Hamza Siddiqui",dept:"Accounting & Finance",bio:"Excel nerd. Pivot tables and dashboards are easy once you see the trick.",teach:["Excel","Financial Modeling"],want:["Web Development","Python Programming"]},
+{id:"s9",name:"Maryam Noor",dept:"Media Studies",bio:"Short-form video creator. Motion graphics and color grading.",teach:["Video Editing","After Effects"],want:["SEO","Digital Marketing"]},
+{id:"s10",name:"Fahad Ali",dept:"Electrical Engineering",bio:"Play guitar for fun. Can teach beginners chords and basic songs.",teach:["Guitar"],want:["Python Programming","Excel"]}];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S={profile:load("ss_profile",null),reqs:load("ss_reqs",[]),view:"market",q:"",cat:"All",tab:"pending",draft:null};
+const persist=()=>{save("ss_profile",S.profile);save("ss_reqs",S.reqs)};
+const GEN=["design","designing","editing","development","programming","skills","basic","advanced","and"];
+const words=a=>a.toLowerCase().split(/[^a-z0-9+#]+/).filter(w=>w.length>2&&!GEN.includes(w)).map(w=>w.slice(0,5));
+const same=(a,b)=>{a=a.toLowerCase().trim();b=b.toLowerCase().trim();if(!a||!b)return false;if(a.includes(b)||b.includes(a))return true;const wb=words(b);return words(a).some(w=>wb.includes(w))};
+const hits=(list,wants)=>list.filter(t=>wants.some(w=>same(t,w)));
+function match(st){const p=S.profile||{teach:[],want:[]};const theyTeach=hits(st.teach,p.want),youTeach=hits(p.teach,st.want);
+return{theyTeach,youTeach,perfect:!!(theyTeach.length&&youTeach.length),score:theyTeach.length+youTeach.length+(theyTeach.length&&youTeach.length?10:0)}}
+const cats=st=>{const t=st.teach.join(" ").toLowerCase();const c=CATS.filter(k=>k!=="Other"&&KW[k].some(w=>t.includes(w)));return c.length?c:["Other"]};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.className="on";clearTimeout(toast.t);toast.t=setTimeout(()=>t.className="",2200)};
+const stu=id=>SEED.find(s=>s.id===id);
+const initials=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+
+function nav(){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===S.view));
+const n=S.reqs.filter(r=>r.dir==="in"&&r.status==="pending").length;const c=$("#cnt");c.hidden=!n;c.textContent=n}
+function render(){nav();({market:market,dash:dash,profile:profileView})[S.view]()}
+document.querySelector("nav").onclick=e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;if(v!=="profile"&&!S.profile){toast("Create your profile first");v2("profile");return}v2(v)};
+function v2(v){S.view=v;if(v==="profile")S.draft=null;render();scrollTo(0,0)}
+
+/* PROFILE */
+function tagField(id,list,ph){return `<div class="tags" id="${id}">${list.map((t,i)=>`<span class="tag">${esc(t)}<button type="button" data-i="${i}" aria-label="Remove ${esc(t)}">&times;</button></span>`).join("")}<input placeholder="${ph}" aria-label="${ph}"></div>`}
+function profileView(){const p=S.draft||S.profile||{name:"",dept:"",bio:"",teach:[],want:[]};S.draft=p;
+$("#app").innerHTML=`<h1>${S.profile?"Edit your profile":"Create your profile"}</h1><p class="sub">Tell others what you can teach and what you want to learn. Press Enter to add each skill.</p>
+<div class="panel"><div class="row"><div><label for="nm">Name</label><input id="nm" value="${esc(p.name)}" placeholder="e.g. Ali Raza"></div>
+<div><label for="dp">Department</label><input id="dp" value="${esc(p.dept)}" placeholder="e.g. Computer Science"></div></div>
+<label for="bio">Bio</label><textarea id="bio" rows="3" placeholder="A line or two about you">${esc(p.bio)}</textarea>
+<div class="row"><div><label>Skills I teach</label>${tagField("tt",p.teach,"Type a skill, press Enter")}<div class="hint">Example: Graphic Designing</div></div>
+<div><label>Skills I want</label>${tagField("tw",p.want,"Type a skill, press Enter")}<div class="hint">Example: Python Programming</div></div></div>
+<p style="margin:20px 0 0"><button class="btn" id="sv">Save profile</button></p></div>`;
+const sync=()=>{p.name=$("#nm").value;p.dept=$("#dp").value;p.bio=$("#bio").value};
+[["tt","teach"],["tw","want"]].forEach(([id,key])=>{const box=$("#"+id),inp=box.querySelector("input");
+const add=()=>{const v=inp.value.replace(/,/g,"").trim();if(v&&!p[key].some(x=>x.toLowerCase()===v.toLowerCase())){sync();p[key].push(v);profileView();$("#"+id+" input").focus()}else inp.value=""};
+inp.onkeydown=e=>{if(e.key==="Enter"||e.key===","){e.preventDefault();add()}else if(e.key==="Backspace"&&!inp.value&&p[key].length){sync();p[key].pop();profileView();$("#"+id+" input").focus()}};
+inp.onblur=()=>{if(inp.value.trim())add()};
+box.onclick=e=>{const b=e.target.closest("button");if(b){sync();p[key].splice(+b.dataset.i,1);profileView()}}});
+$("#sv").onclick=()=>{sync();if(!p.name.trim()){toast("Please enter your name");$("#nm").focus();return}
+if(!p.teach.length||!p.want.length){toast("Add at least one skill to teach and one to learn");return}
+const first=!S.profile;S.profile={name:p.name.trim(),dept:p.dept.trim(),bio:p.bio.trim(),teach:[...p.teach],want:[...p.want]};S.draft=null;
+if(first&&!S.reqs.some(r=>r.dir==="in"))sampleIncoming();persist();toast("Profile saved");v2("market")}}
+function sampleIncoming(){const ranked=SEED.map(s=>({s,m:match(s)})).sort((a,b)=>b.m.score-a.m.score).map(x=>x.s);
+const pick=ranked.find((s,i)=>i>=2&&!S.reqs.some(r=>r.sid===s.id))||ranked.find(s=>!S.reqs.some(r=>r.sid===s.id));
+if(pick)S.reqs.push({id:"r"+Date.now(),sid:pick.id,dir:"in",status:"pending",t:Date.now()})}
+
+/* MARKETPLACE */
+function market(){
+$("#app").innerHTML=`<h1>Find your swap</h1><p class="sub">Best matches come first. A Perfect match means you can teach each other.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search by name, skill or department" value="${esc(S.q)}" aria-label="Search"></div>
+<div class="chips">${["All",...CATS].map(c=>`<button class="chip ${S.cat===c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div><div class="grid" id="g"></div>`;
+$("#q").oninput=e=>{S.q=e.target.value;cards()};
+document.querySelector(".chips").onclick=e=>{const c=e.target.dataset.c;if(!c)return;S.cat=c;document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.c===c));cards()};
+cards()}
+function cards(){const q=S.q.toLowerCase().trim();
+const list=SEED.map(s=>({s,m:match(s)})).filter(({s})=>(S.cat==="All"||cats(s).includes(S.cat))&&(!q||[s.name,s.dept,s.bio,...s.teach,...s.want].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.m.score-a.m.score);
+$("#g").innerHTML=list.length?list.map(({s,m})=>{const r=S.reqs.find(x=>x.sid===s.id&&x.status!=="declined"&&x.status!=="completed")||S.reqs.find(x=>x.sid===s.id);
+const act=r?`<div class="state">${{pending:r.dir==="in"?"They sent you a request - see Dashboard":"Request sent (pending)",accepted:"Swap accepted",completed:"Swap completed",declined:"Request declined"}[r.status]}</div>`:`<button class="btn" data-r="${s.id}">Request swap</button>`;
+return `<article class="card ${m.perfect?"perfect":""}"><div class="top"><div class="av" aria-hidden="true">${initials(s.name)}</div><div><b>${esc(s.name)}</b><span>${esc(s.dept)}</span></div>${m.perfect?'<span class="badge">Perfect match</span>':""}</div>
+<p class="bio">${esc(s.bio)}</p>
+${m.theyTeach.length?`<div class="m"><b>They teach you:</b> ${m.theyTeach.map(esc).join(", ")}</div>`:""}
+${m.youTeach.length?`<div class="m you"><b>You teach them:</b> ${m.youTeach.map(esc).join(", ")}</div>`:""}
+<div class="mini" title="Teaches">${s.teach.map(t=>`<span>Teaches ${esc(t)}</span>`).join("")}${s.want.map(t=>`<span>Wants ${esc(t)}</span>`).join("")}</div>${act}</article>`}).join(""):`<div class="empty" style="grid-column:1/-1">No students found. Try a different word or category.</div>`;
+$("#g").onclick=e=>{const id=e.target.dataset.r;if(!id)return;S.reqs.push({id:"r"+Date.now(),sid:id,dir:"out",status:"pending",t:Date.now()});persist();toast("Request sent to "+stu(id).name.split(" ")[0]);cards();nav()}}
+
+/* DASHBOARD */
+const TABS=[["pending","Pending"],["accepted","Accepted"],["completed","Completed"],["declined","Declined"]];
+function dash(){const cnt=k=>S.reqs.filter(r=>r.status===k).length;
+$("#app").innerHTML=`<h1>Dashboard</h1><p class="sub">Track every swap request in one place.</p>
+<div class="tabs">${TABS.map(([k,l])=>`<button class="chip ${S.tab===k?"on":""}" data-t="${k}">${l} (${cnt(k)})</button>`).join("")}</div><div class="list" id="l"></div>`;
+document.querySelector(".tabs").onclick=e=>{if(e.target.dataset.t){S.tab=e.target.dataset.t;dash()}};
+const items=S.reqs.filter(r=>r.status===S.tab).sort((a,b)=>b.t-a.t);
+$("#l").innerHTML=items.length?items.map(r=>{const s=stu(r.sid),m=match(s);let a="";
+if(r.status==="pending"&&r.dir==="in")a=`<button class="btn ok" data-a="accepted" data-id="${r.id}">Accept</button><button class="btn bad" data-a="declined" data-id="${r.id}">Reject</button>`;
+else if(r.status==="pending")a=`<button class="btn ghost" data-a="accepted" data-id="${r.id}">Demo: they accept</button>`;
+else if(r.status==="accepted")a=`<button class="btn" data-a="completed" data-id="${r.id}">Mark as completed</button>`;
+const line=m.theyTeach.length||m.youTeach.length?`${m.theyTeach.length?"They teach you "+esc(m.theyTeach.join(", ")):""}${m.theyTeach.length&&m.youTeach.length?" / ":""}${m.youTeach.length?"You teach them "+esc(m.youTeach.join(", ")):""}`:`Teaches ${esc(s.teach.join(", "))}`;
+return `<div class="req"><div class="av" aria-hidden="true">${initials(s.name)}</div><div class="info"><b>${esc(s.name)}</b> ${m.perfect?'<span class="badge">Perfect match</span>':""}<small>${r.dir==="in"?"Sent you a request":"You requested"} &middot; ${line}</small></div><div class="acts">${a}</div></div>`}).join(""):`<div class="empty">Nothing here yet.${S.tab==="pending"?" Request a swap from the Marketplace.":""}</div>`;
+$("#l").onclick=e=>{const b=e.target.closest("button[data-a]");if(!b)return;const r=S.reqs.find(x=>x.id===b.dataset.id);r.status=b.dataset.a;r.t=Date.now();persist();
+toast({accepted:"Swap accepted",declined:"Request declined",completed:"Swap completed. Great job!"}[r.status]);if(r.status==="accepted"||r.status==="completed")S.tab=r.status;else S.tab="declined";dash();nav()}}
+
+S.view=S.profile?"market":"profile";render();
+</script>
+</body>
+</html>
